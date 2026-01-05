@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Cybersecurity for VET</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #002366; --blue-light: #00509d; --emerald: #27ae60;
+            --crimson: #c0392b; --gold: #f1c40f; --gray-100: #f8f9fa;
+            --gray-800: #2d3436; --border: #dfe6e9;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Sarabun', sans-serif; line-height: 2.2; margin: 0; background-color: var(--gray-100); color: var(--gray-800); }
+        header { background: linear-gradient(135deg, var(--navy), var(--blue-light)); color: white; padding: 8rem 2rem; text-align: center; border-bottom: 10px solid var(--gold); }
+        .container { max-width: 1600px; margin: -100px auto 100px; padding: 0 40px; }
+        .master-card { background: white; border-radius: 25px; padding: 5rem; margin-bottom: 5rem; box-shadow: 0 40px 100px rgba(0,0,0,0.12); border: 1px solid var(--border); position: relative; overflow: hidden; }
+        .master-card::before { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 100%; background: var(--navy); }
+        h1 { font-size: 3.5rem; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        h2 { color: var(--navy); font-size: 2.8rem; margin-bottom: 40px; border-bottom: 3px solid var(--gold); padding-bottom: 15px; }
+        h3 { color: var(--blue-light); font-size: 2rem; margin-top: 50px; border-left: 10px solid var(--emerald); padding-left: 20px; }
+        h4 { color: var(--crimson); font-size: 1.5rem; margin-top: 30px; text-transform: uppercase; }
+        .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 60px; align-items: start; }
+        .th-content { border-right: 2px solid #eee; padding-right: 40px; text-align: justify; }
+        .en-content { color: #636e72; padding-left: 20px; text-align: justify; font-style: italic; }
+        .tech-box { background: #f1f2f6; border-radius: 15px; padding: 35px; margin: 30px 0; border-left: 8px solid var(--blue-light); }
+        .sop-table { width: 100%; border-collapse: collapse; margin: 40px 0; background: white; table-layout: fixed; }
+        .sop-table th { background: var(--navy); color: white; padding: 25px; text-align: center; font-size: 1.1rem; }
+        .sop-table td { border: 1px solid #ddd; padding: 25px; vertical-align: top; overflow-wrap: break-word; }
+        .warning-text { background: #fff5f5; color: var(--crimson); font-weight: bold; border: 4px dashed var(--crimson); padding: 40px; border-radius: 20px; margin: 60px 0; text-align: center; font-size: 1.5rem; line-height: 1.6; }
+        .practice-card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 25px; margin-bottom: 20px; transition: transform 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .num-tag { background: var(--navy); color: white; padding: 5px 15px; border-radius: 5px; font-weight: bold; margin-right: 15px; }
+        .ref-panel { background: #fff9e6; border: 2px solid var(--gold); padding: 30px; border-radius: 15px; margin-bottom: 50px; }
+        
+        .annex-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; }
+        .annex-item { background: #fff; border: 1px solid #eee; border-left: 5px solid var(--gold); padding: 15px; border-radius: 8px; font-size: 0.95rem; }
+        .annex-item strong { color: var(--navy); display: block; margin-bottom: 5px; }
+        .annex-item span { color: #666; font-size: 0.85rem; line-height: 1.4; display: block; }
+
+        .fab-wrapper { position: fixed; bottom: 40px; right: 40px; z-index: 10000; }
+        #fab-toggle { display: none; }
+        .fab-btn { background: var(--navy); color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .fab-menu { position: absolute; bottom: 80px; right: 0; background: white; width: 350px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--border); display: none; max-height: 70vh; overflow-y: auto; }
+        #fab-toggle:checked ~ .fab-menu { display: block; }
+        .fab-menu a { display: block; padding: 12px 20px; text-decoration: none; color: var(--gray-800); border-bottom: 1px solid #eee; font-size: 0.95rem; }
+        .fab-menu a:hover { background: var(--gray-100); color: var(--blue-light); }
+        .menu-head { background: var(--navy); color: white; padding: 15px; font-weight: bold; position: sticky; top: 0; }
+
+        footer { background: var(--navy); color: white; text-align: center; padding: 6rem; margin-top: 100px; }
+    </style>
+</head>
+<body>
+
+<div class="fab-wrapper">
+    <input type="checkbox" id="fab-toggle">
+    <label for="fab-toggle" class="fab-btn"><i class="fas fa-bars"></i></label>
+    <div class="fab-menu">
+        <div class="menu-head">Quick Navigation</div>
+        <a href="#top" onclick="document.getElementById('fab-toggle').checked = false;">หน้าแรก (Top)</a>
+        <a href="#sec1" onclick="document.getElementById('fab-toggle').checked = false;">1. Strategic Governance</a>
+        <a href="#sec2" onclick="document.getElementById('fab-toggle').checked = false;">2. Tactical Clinical Practices</a>
+        <a href="#sec3" onclick="document.getElementById('fab-toggle').checked = false;">3. Technical Infrastructure</a>
+        <a href="#sec4" onclick="document.getElementById('fab-toggle').checked = false;">4. Data Integrity</a>
+        <a href="#sec5" onclick="document.getElementById('fab-toggle').checked = false;">5. PDPA Compliance</a>
+        <a href="#sec6" onclick="document.getElementById('fab-toggle').checked = false;">6. SOP: Incident Response</a>
+        <a href="#sec7" onclick="document.getElementById('fab-toggle').checked = false;">7. ISO/IEC 27001 Annex A</a>
+        <a href="#cat1" onclick="document.getElementById('fab-toggle').checked = false;" style="padding-left: 40px; font-size: 0.85rem;">- 1. Organizational Controls</a>
+        <a href="#cat2" onclick="document.getElementById('fab-toggle').checked = false;" style="padding-left: 40px; font-size: 0.85rem;">- 2. People Controls</a>
+        <a href="#cat3" onclick="document.getElementById('fab-toggle').checked = false;" style="padding-left: 40px; font-size: 0.85rem;">- 3. Physical Controls</a>
+        <a href="#cat4" onclick="document.getElementById('fab-toggle').checked = false;" style="padding-left: 40px; font-size: 0.85rem;">- 4. Technological Controls</a>
+    </div>
+</div>
+
+<header id="top">
+    <h1>Basic Cybersecurity for VET</h1>
+    <p>ความปลอดภัยทางไซเบอร์เบื้องต้น</p>
+</header>
+
+<div class="container">
+
+    <div class="master-card" id="sec1">
+        <div class="ref-panel">
+            <i class="fas fa-book"></i> <strong>Primary Standard:</strong> NIST Cybersecurity Framework (CSF) 2.0 <br>
+            <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1299.pdf" target="_blank">NIST SP 1299 Quick Start Guide</a>
+        </div>
+        <h2>1. Strategic Governance & NIST CSF 2.0 | การกำกับดูแลและความปลอดภัยเชิงกลยุทธ์</h2>
+        <div class="split-row">
+            <div class="th-content">
+                <h3>วิสัยทัศน์การบริหารความเสี่ยง</h3>
+                <p>NIST CSF 2.0 ได้ยกระดับมาตรฐานความปลอดภัยจากระดับเทคนิคขึ้นสู่ระดับการบริหาร โดยเพิ่มฟังก์ชัน <strong>GOVERN (การกำกับดูแล)</strong> เข้ามาเป็นหัวใจสำคัญ เพื่อให้มั่นใจว่าคณบดี ผู้บริหารโรงพยาบาล และหัวหน้าแล็บวิจัย มีส่วนร่วมโดยตรงในการกำหนดทิศทางความปลอดภัย:</p>
+                <ul>
+                    <li><strong>GOVERN:</strong> การสร้างนโยบายความมั่นคงปลอดภัยไซเบอร์ (Policy) ที่เชื่อมโยงกับจรรยาบรรณวิชาชีพสัตวแพทย์ กำหนดบทบาทความรับผิดชอบ และการจัดการความเสี่ยงจากบุคคลภายนอก (Supply Chain Risk Management)</li>
+                    <li><strong>IDENTIFY:</strong> การระบุทรัพย์สินดิจิทัลอย่างละเอียด รวมถึงเครื่องมือแพทย์ IoT (เช่น เครื่องวางยาสลบ, MRI), เซิร์ฟเวอร์เก็บลำดับยีนสัตว์, และข้อมูลส่วนบุคคลของเจ้าของสัตว์และนิสิต</li>
+                    <li><strong>PROTECT:</strong> มาตรการเชิงป้องกัน เช่น การจัดการตัวตนและสิทธิ์เข้าถึง (IAM), การใช้หลักการสิทธิขั้นต่ำ (Least Privilege), และการเข้ารหัสข้อมูลทุกระดับ</li>
+                    <li><strong>DETECT:</strong> การตรวจจับกิจกรรมผิดปกติ (Anomalies) เช่น การพยายามโอนย้ายข้อมูลงานวิจัยปริมาณมากผิดปกติ หรือการเข้าถึงระบบจาก IP ต่างประเทศในเวลาวิกาล</li>
+                    <li><strong>RESPOND:</strong> การมีกระบวนการรายงานเหตุการณ์ที่รวดเร็ว และการยับยั้งความเสียหายไม่ให้กระจายวงกว้าง (Containment)</li>
+                    <li><strong>RECOVER:</strong> แผนการกู้คืนระบบที่ผ่านการซักซ้อม เพื่อลดเวลาหยุดชะงักของโรงพยาบาล (Downtime)</li>
+                </ul>
+            </div>
+            <div class="en-content">
+                <h3>Modern Risk Management Strategy</h3>
+                <p>NIST CSF 2.0 elevates cybersecurity from a back-office IT task to a top-level administrative function. The core addition of <strong>GOVERN</strong> ensures that faculty leadership is directly involved in risk decisions:</p>
+                <ul>
+                    <li><strong>GOVERN:</strong> Establishing a cybersecurity policy that mirrors veterinary ethical standards, defining roles, and managing third-party risks through supply chain security protocols.</li>
+                    <li><strong>IDENTIFY:</strong> Cataloging digital assets including Medical IoT (Anesthesia monitors, MRI), genomic research servers, and PII of clients and students.</li>
+                    <li><strong>PROTECT:</strong> Implementing Identity & Access Management (IAM), adhering to the Least Privilege principle, and utilizing end-to-end data encryption.</li>
+                    <li><strong>DETECT:</strong> Real-time monitoring for anomalies, such as massive unauthorized data transfers or off-hour access from foreign IP addresses.</li>
+                    <li><strong>RESPOND:</strong> Rapid incident reporting procedures and containment strategies to minimize operational impact.</li>
+                    <li><strong>RECOVER:</strong> Tested recovery plans to minimize hospital downtime and ensure service continuity.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="tech-box">
+            <h4>Technical Insight: Zero Trust Architecture (ZTA)</h4>
+            <p>การประยุกต์ใช้ NIST CSF 2.0 ในคณะสัตวแพทย์ควรมาพร้อมกับสถาปัตยกรรม <em>Zero Trust</em> คือ "ไม่ไว้วางใจใครเลยแม้แต่คนในคณะ" ทุกการเชื่อมต่อต้องผ่านการพิสูจน์ตัวตน (Authentication) และการตรวจสอบสิทธิ์อย่างต่อเนื่อง</p>
+            <p>Implementing NIST CSF 2.0 in veterinary settings should incorporate <em>Zero Trust</em> principles: "Never Trust, Always Verify." Every connection must be authenticated and authorized continuously, regardless of origin.</p>
+        </div>
+    </div>
+
+    <div class="master-card" id="sec2">
+        <div class="ref-panel">
+            <i class="fas fa-user-shield"></i> <strong>Clinical Standard:</strong> Health Industry Cybersecurity Practices (HICP) <br>
+            <a href="https://405d.hhs.gov/Documents/HICP-Main-508.pdf" target="_blank">HICP Technical Volume for Healthcare Organizations</a>
+        </div>
+        <h2>2. Tactical Clinical Practices: The 10 Essential Practices | 10 แนวทางปฏิบัติทางเทคนิค</h2>
+        <div class="split-row">
+            <div class="th-content">
+                <div class="practice-card"><span class="num-tag">01</span> <strong>E-mail Security:</strong> การป้องกันภัยคุกคามทางอีเมล (Phishing) โดยใช้ระบบกรองสแปมขั้นสูงและการตั้งค่าโปรโตคอลความปลอดภัย เช่น SPF, DKIM, และ DMARC เพื่อป้องกันการปลอมแปลงอีเมลของคณะ</div>
+                <div class="practice-card"><span class="num-tag">02</span> <strong>Endpoint Protection:</strong> การใช้ระบบ EDR (Endpoint Detection and Response) แทนแอนตี้ไวรัสแบบเดิม เพื่อดักจับพฤติกรรมไวรัสที่ยังไม่ถูกระบุชื่อ (Zero-day threats) บนคอมพิวเตอร์และแท็บเล็ตทุกเครื่อง</div>
+                <div class="practice-card"><span class="num-tag">03</span> <strong>Identity and Access Management (IAM):</strong> การใช้รหัสผ่านที่ซับซ้อนร่วมกับการยืนยันตัวตนหลายชั้น (MFA) และการยกเลิกบัญชีผู้ใช้นิสิตหรือบุคลากรที่พ้นสภาพทันที</div>
+                <div class="practice-card"><span class="num-tag">04</span> <strong>Data Protection and Loss Prevention:</strong> การเข้ารหัสข้อมูล (Encryption) ทั้งในสถานะจัดเก็บ (At-rest) และระหว่างการรับส่ง (In-transit) พร้อมระบบ DLP เพื่อป้องกันการส่งข้อมูลงานวิจัยออกไปภายนอกโดยไม่ได้รับอนุญาต</div>
+                <div class="practice-card"><span class="num-tag">05</span> <strong>Asset Management:</strong> การจัดทำบัญชีทรัพย์สินไอทีแบบ Real-time เพื่อระบุตัวตนอุปกรณ์ทุกชนิดที่เชื่อมต่อ Wi-Fi คณะ โดยเฉพาะเครื่องมือแพทย์ IoT ที่มักเป็นจุดอ่อน</div>
+                <div class="practice-card"><span class="num-tag">06</span> <strong>Network Management:</strong> การทำ <em>Network Segmentation</em> เพื่อแยกวงเครือข่ายเครื่องมือผ่าตัด แผนกธุรการ และ Wi-Fi สาธารณะออกจากกันอย่างเด็ดขาด</div>
+                <div class="practice-card"><span class="num-tag">07</span> <strong>Vulnerability Management:</strong> การสแกนช่องโหว่ของระบบปฏิบัติการและซอฟต์แวร์โรงพยาบาล (PIMS) พร้อมการลง Patch เพื่ออุดรอยรั่วอย่างสม่ำเสมอ</div>
+                <div class="practice-card"><span class="num-tag">08</span> <strong>Incident Response:</strong> การมีทีมตอบโต้เหตุการณ์ฉุกเฉิน และแผน SOP ที่ชัดเจนในการรับมือกับมัลแวร์เรียกค่าไถ่ (Ransomware)</div>
+                <div class="practice-card"><span class="num-tag">09</span> <strong>Medical Device Security:</strong> การตั้งค่า Hardening บนเครื่องมือแพทย์ตามแนะนำของผู้ผลิต และการตรวจสอบความปลอดภัยของโปรโตคอลสื่อสาร DICOM/HL7</div>
+                <div class="practice-card"><span class="num-tag">10</span> <strong>Cybersecurity Policies:</strong> การจัดทำนโยบายความปลอดภัยที่เป็นลายลักษณ์อักษร และการอบรมบุคลากร (Awareness Training) ทุกระดับชั้น</div>
+            </div>
+            <div class="en-content">
+                <div class="practice-card"><span class="num-tag">01</span> <strong>E-mail Security:</strong> Mitigating phishing via advanced filtering and security protocols like SPF, DKIM, and DMARC to prevent faculty domain spoofing.</div>
+                <div class="practice-card"><span class="num-tag">02</span> <strong>Endpoint Protection:</strong> Deploying EDR (Endpoint Detection and Response) to detect zero-day threats on all workstations and mobile devices.</div>
+                <div class="practice-card"><span class="num-tag">03</span> <strong>Identity Management (IAM):</strong> Enforcing Multi-Factor Authentication (MFA) and ensuring immediate de-provisioning of departed staff or student accounts.</div>
+                <div class="practice-card"><span class="num-tag">04</span> <strong>Data Protection & DLP:</strong> Implementing encryption at-rest and in-transit, alongside Data Loss Prevention (DLP) systems to secure intellectual property.</div>
+                <div class="practice-card"><span class="num-tag">05</span> <strong>Asset Management:</strong> Real-time inventory of all hardware connecting to the network, with a focus on vulnerable Medical IoT devices.</div>
+                <div class="practice-card"><span class="num-tag">06</span> <strong>Network Management:</strong> Enforcing <em>Network Segmentation</em> to isolate clinical systems, administrative traffic, and public Wi-Fi zones.</div>
+                <div class="practice-card"><span class="num-tag">07</span> <strong>Vulnerability Management:</strong> Rigorous vulnerability scanning and patch management for PIMS (Practice Management Software).</div>
+                <div class="practice-card"><span class="num-tag">08</span> <strong>Incident Response:</strong> Maintaining a dedicated IR team and clear SOPs for handling Ransomware attacks.</div>
+                <div class="practice-card"><span class="num-tag">09</span> <strong>Medical Device Security:</strong> Hardening clinical devices based on vendor guides and securing communication protocols (DICOM/HL7).</div>
+                <div class="practice-card"><span class="num-tag">10</span> <strong>Cybersecurity Policies:</strong> Formalizing written security policies and conducting mandatory staff Security Awareness Training.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="master-card" id="sec3">
+        <h2>3. Technical Infrastructure Deep Dive | เจาะลึกโครงสร้างพื้นฐานทางเทคนิค</h2>
+        <div class="split-row">
+            <div class="th-content">
+                <h3>3.1 Next-Gen Firewalls (NGFW) & DPI</h3>
+                <p>ไฟร์วอลล์ยุคใหม่ไม่ได้ตรวจแค่เลขพอร์ต แต่ใช้ <strong>Deep Packet Inspection (DPI)</strong> ตรวจสอบเนื้อหาข้างใน Data Packet เพื่อหาความผิดปกติระดับ Application (Layer 7) เช่น การบล็อกไฟล์มัลแวร์ที่ปลอมตัวมาเป็นรูปภาพภาพ X-ray</p>
+                <h3>3.2 SSL/TLS Encryption & Handshake</h3>
+                <p>การสื่อสารข้อมูลคนไข้ต้องผ่านโปรโตคอล <strong>TLS 1.3</strong> ซึ่งเป็นการเข้ารหัสแบบอสมมาตร (Asymmetric) ในการเริ่มต้นทักทาย เพื่อสร้างท่อรับส่งข้อมูลที่ไม่มีใครสามารถดักอ่านได้ (Anti-eavesdropping)</p>
+            </div>
+            <div class="en-content">
+                <h3>3.1 Next-Gen Firewalls & DPI</h3>
+                <p>Modern Firewalls utilize <strong>Deep Packet Inspection (DPI)</strong> to analyze traffic content at the Application Layer (Layer 7), effectively blocking malware disguised as benign medical images.</p>
+                <h3>3.2 SSL/TLS Encryption Protocols</h3>
+                <p>All patient data transfers must use <strong>TLS 1.3</strong>. This protocol utilizes asymmetric encryption during the handshake process to create a secure tunnel.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="master-card" id="sec4">
+        <div class="ref-panel">
+            <i class="fas fa-microscope"></i> <strong>Industry Insights:</strong> <br>
+            <a href="https://vetsdigital.com/how-to-keep-your-veterinary-practice-cyber-secure/" target="_blank">VetsDigital</a> | 
+            <a href="https://vetgirlontherun.com/the-current-state-of-cybersecurity-in-veterinary-medicine-vetgirl-veterinary-continuing-education-blog/" target="_blank">VetGirl</a> | 
+            <a href="https://todaysveterinarybusiness.com/cybersecurity-in-veterinary-practices/" target="_blank">Today's Vet Business</a>
+        </div>
+        <h2>4. Data Integrity & Veterinary Ethics | ความถูกต้องของข้อมูลและจรรยาบรรณ</h2>
+        <div class="split-row">
+            <div class="th-content">
+                <p>ในวิชาชีพสัตวแพทย์ ความถูกต้องของข้อมูล (Data Integrity) ไม่ใช่แค่เรื่องไอที แต่เป็นเรื่องความเป็นความตายของคนไข้ (Animal Welfare):</p>
+                <ul>
+                    <li><strong>Clinical Decision Support:</strong> หากข้อมูลผลเลือดหรือน้ำหนักสัตว์ในระบบถูกแก้ไขโดยมัลแวร์ สัตวแพทย์อาจจ่ายยาเกินขนาดหรือวินิจฉัยโรคผิดพลาด</li>
+                    <li><strong>Legacy Vulnerability:</strong> เครื่องมือแพทย์รุ่นเก่า (Legacy) มักรันบน OS ที่ล้าสมัย คณะต้องทำ VLAN Isolation เพื่อป้องกันมัลแวร์เข้าสู่เครื่องเหล่านี้</li>
+                    <li><strong>3-2-1 Backup Strategy:</strong> รักษาข้อมูลสำรอง 3 ชุด ในสื่อ 2 ชนิด และ 1 ชุดต้องเก็บแบบ Off-site หรือ Offline เพื่อป้องกัน Ransomware</li>
+                </ul>
+            </div>
+            <div class="en-content">
+                <p>In veterinary medicine, Data Integrity is a matter of life and death for animal patients:</p>
+                <ul>
+                    <li><strong>Clinical Decision Support:</strong> Manipulated lab results or weights by malware can lead to lethal dosing or misdiagnosis by the vet.</li>
+                    <li><strong>Legacy Vulnerability:</strong> Older medical devices run on obsolete OS; these must be quarantined via VLAN Isolation to block infection vectors.</li>
+                    <li><strong>3-2-1 Backup Strategy:</strong> Maintain 3 copies of data, on 2 types of media, with 1 copy offline/off-site to ensure recovery against ransomware.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="warning-text">
+            "Cybersecurity is not an IT problem; it's a medical safety issue."<br>
+            เมื่อระบบล่ม ชีวิตสัตว์คือสิ่งที่แขวนอยู่บนเส้นด้าย
+        </div>
+    </div>
+
+    <div class="master-card" id="sec5">
+        <div class="ref-panel">
+            <i class="fas fa-gavel"></i> <strong>Legal Compliance:</strong> <br>
+            <a href="https://www.ipthailand.go.th/images/26881/PDPA_Guideline_v_1.pdf" target="_blank">PDPA Guideline (Official)</a>
+        </div>
+        <h2>5. PDPA & Data Privacy | การปฏิบัติตามกฎหมายคุ้มครองข้อมูล</h2>
+        <div class="split-row">
+            <div class="th-content">
+                <p>คณะสัตวแพทย์ต้องปฏิบัติตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) อย่างเคร่งครัดในฐานะ <strong>ผู้ควบคุมข้อมูล (Data Controller)</strong>:</p>
+                <ul>
+                    <li><strong>Privacy Notice:</strong> การแจ้งวัตถุประสงค์การเก็บข้อมูลเจ้าของสัตว์และนิสิตอย่างชัดเจน และการขอความยินยอม (Consent) เมื่อจำเป็น</li>
+                    <li><strong>Data Security Measures:</strong> คณะต้องมีมาตรการรักษาความปลอดภัยขั้นต่ำตามที่กฎหมายกำหนด (Technical & Organizational Measures)</li>
+                    <li><strong>Record of Processing Activities (ROPA):</strong> การบันทึกกิจกรรมการประมวลผลข้อมูลเพื่อการตรวจสอบ</li>
+                </ul>
+            </div>
+            <div class="en-content">
+                <p>As a <strong>Data Controller</strong>, the Faculty must adhere strictly to the PDPA guidelines:</p>
+                <ul>
+                    <li><strong>Privacy Notice:</strong> Transparent communication regarding the purpose of data collection for clients and students.</li>
+                    <li><strong>Data Security Measures:</strong> Implementing mandated technical and organizational safeguards to prevent unauthorized access.</li>
+                    <li><strong>ROPA:</strong> Maintaining a detailed record of processing activities for auditing and transparency purposes.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="master-card" id="sec6">
+        <div class="ref-panel">
+            <i class="fas fa-shield-alt"></i> <strong>IRP Reference Standard:</strong> <br>
+            - <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf" target="_blank">NIST SP 800-61 Rev. 2: Computer Security Incident Handling Guide</a> <br>
+            - <a href="https://www.iso.org/standard/60803.html" target="_blank">ISO/IEC 27035: Information Security Incident Management</a>
+        </div>
+        <h2>6. SOP: Incident Response Plan (IRP) | แผนตอบสนองเหตุการณ์ฉุกเฉิน</h2>
+        <table class="sop-table">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Phase / ระยะ</th>
+                    <th style="width: 35%;">Action Items (Thai)</th>
+                    <th style="width: 35%;">Technical Details (English)</th>
+                    <th style="width: 15%;">PIC</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Preparation</strong></td>
+                    <td>จัดทำบัญชี Critical Assets และซ้อมแผนกู้คืนระบบ (DRP) รายปี พร้อมสำรองข้อมูล 3-2-1</td>
+                    <td>Inventory critical assets and perform annual DRP drills.</td>
+                    <td>IT Admin</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Detection</strong></td>
+                    <td>ตรวจสอบ SIEM Logs และ EDR Alerts เพื่อยืนยันการบุกรุก และวิเคราะห์ขอบเขตความเสียหาย</td>
+                    <td>Analyze SIEM logs and EDR alerts to confirm the breach.</td>
+                    <td>IR Team</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Containment</strong></td>
+                    <td>แยกเครื่องที่ติดเชื้อออกจากเครือข่ายหลักทันที (VLAN Isolation) และระงับบัญชีที่ถูกแฮก</td>
+                    <td>Isolate infected hosts via VLAN quarantine. Disable accounts.</td>
+                    <td>IR Team</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Eradication</strong></td>
+                    <td>ลบมัลแวร์ออกทั้งหมด อุดช่องโหว่ด้วย Patch ใหม่ และเปลี่ยนรหัสผ่านผู้ดูแลระบบ</td>
+                    <td>Perform malware removal. Apply emergency patches.</td>
+                    <td>Security Eng</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Recovery</strong></td>
+                    <td>กู้คืนระบบจาก Clean Backup และตรวจสอบความถูกต้องของข้อมูลก่อนเปิดใช้งาน</td>
+                    <td>Restore from verified clean backups. Conduct integrity checks.</td>
+                    <td>Sys Admin</td>
+                </tr>
+                <tr>
+                    <td><strong>6. Lessons Learned</strong></td>
+                    <td>สรุปเหตุการณ์ (Post-Mortem) ปรับปรุงช่องโหว่ และอัปเดตนโยบายการรักษาความปลอดภัย</td>
+                    <td>Conduct post-mortem analysis. Remedy security gaps.</td>
+                    <td>CISO</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="master-card" id="sec7">
+        <div class="ref-panel">
+            <i class="fas fa-certificate"></i> <strong>Global Standard:</strong> ISO/IEC 27001:2022 (Annex A) <br>
+            <a href="https://www.iso.org/standard/27001" target="_blank">ISO/IEC 27001 Official Website</a>
+        </div>
+        <h2>7. ISO/IEC 27001 & CIA Triad | มาตรฐานการจัดการความปลอดภัยสากล</h2>
+        <p>มาตรฐาน ISO/IEC 27001 คือหัวใจของการสร้าง ISMS (ระบบจัดการความมั่นคงปลอดภัยสารสนเทศ) โดยเน้นหลักการ CIA Triad ซึ่งสอดคล้องกับโรงพยาบาลสัตว์อย่างยิ่ง:</p>
+        <div class="split-row">
+            <div class="th-content">
+                <ul>
+                    <li><strong>Confidentiality:</strong> ข้อมูลงานวิจัยและประวัติสัตว์ป่วยต้องเข้าถึงได้เฉพาะผู้มีสิทธิ์</li>
+                    <li><strong>Integrity:</strong> ข้อมูลต้องถูกต้อง ไม่ถูกมัลแวร์แก้ไขเพื่อให้เกิดความผิดพลาดในการรักษา</li>
+                    <li><strong>Availability:</strong> ระบบต้องพร้อมใช้งาน 24/7 เพื่อการรักษาสัตว์ในภาวะฉุกเฉิน</li>
+                </ul>
+            </div>
+            <div class="en-content">
+                <p>ISO/IEC 27001 is the foundation of ISMS, built on the CIA Triad which is vital for clinical excellence:</p>
+                <ul>
+                    <li><strong>Confidentiality:</strong> Protecting sensitive research and patient files from unauthorized access.</li>
+                    <li><strong>Integrity:</strong> Ensuring data is not altered, preventing life-threatening medical errors.</li>
+                    <li><strong>Availability:</strong> Systems must be resilient and ready for 24/7 emergency services.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Annex A: The 93 Controls (สรุปรายการควบคุมความปลอดภัย)</h3>
+        <p>ตามมาตรฐานฉบับปี 2022 รายการควบคุมถูกแบ่งออกเป็น 4 หมวดหลัก เพื่อให้ครอบคลุมทุกมิติของคณะสัตวแพทย์:</p>
+
+        <div class="split-row" style="margin-bottom: 20px;">
+            <div class="th-content" style="border-right: none;">
+                <p><strong>1. Organizational Controls (37 ข้อ):</strong><br>การจัดการนโยบาย, การรักษาความลับ, และการจัดการทรัพย์สินข้อมูล (Information Assets)</p>
+                <p><strong>2. People Controls (8 ข้อ):</strong><br>การคัดกรองบุคลากร/นิสิตก่อนเข้าทำงาน, การอบรม Awareness, และการเลิกจ้าง (Off-boarding)</p>
+            </div>
+            <div class="en-content" style="padding-left: 0;">
+                <p><strong>3. Physical Controls (14 ข้อ):</strong><br>การรักษาความปลอดภัยห้อง Server, การป้องกันเครื่องมือแพทย์จากการเข้าถึงทางกายภาพ</p>
+                <p><strong>4. Technological Controls (34 ข้อ):</strong><br>การจัดการสิทธิ์เข้าถึง, การเข้ารหัสข้อมูล, และการป้องกันมัลแวร์ในระบบ PIMS</p>
+            </div>
+        </div>
+
+        <h3 id="cat1">1. Organizational Controls (37 รายการ)</h3>
+        <div class="annex-container">
+            <div class="annex-item"><strong>1.1 Policies for info security</strong><span>จัดทำนโยบายความปลอดภัยเป็นลายลักษณ์อักษร</span></div>
+            <div class="annex-item"><strong>1.2 Info security roles</strong><span>กำหนดบทบาทหน้าที่ด้านความปลอดภัยให้ชัดเจน</span></div>
+            <div class="annex-item"><strong>1.3 Segregation of duties</strong><span>แยกหน้าที่ความรับผิดชอบเพื่อป้องกันทุจริต</span></div>
+            <div class="annex-item"><strong>1.4 Management responsibilities</strong><span>ผู้บริหารต้องสนับสนุนทรัพยากรด้านความปลอดภัย</span></div>
+            <div class="annex-item"><strong>1.5 Contact with authorities</strong><span>รักษาช่องทางติดต่อกับหน่วยงานรัฐเมื่อเกิดเหตุ</span></div>
+            <div class="annex-item"><strong>1.6 Contact with special groups</strong><span>ติดต่อกลุ่มผู้เชี่ยวชาญด้านความปลอดภัยสม่ำเสมอ</span></div>
+            <div class="annex-item"><strong>1.7 Threat intelligence</strong><span>รวบรวมข้อมูลภัยคุกคามใหม่ๆ เพื่อการป้องกัน</span></div>
+            <div class="annex-item"><strong>1.8 Info security in PM</strong><span>นำความปลอดภัยมาเป็นส่วนหนึ่งของการจัดการโครงการ</span></div>
+            <div class="annex-item"><strong>1.9 Inventory of assets</strong><span>ทำบัญชีทรัพย์สินไอทีและข้อมูลสำคัญทั้งหมด</span></div>
+            <div class="annex-item"><strong>1.10 Acceptable use of assets</strong><span>ระเบียบการใช้อุปกรณ์ของคณะที่ยอมรับได้</span></div>
+            <div class="annex-item"><strong>1.11 Return of assets</strong><span>กระบวนการคืนอุปกรณ์เมื่อลาออกหรือจบการศึกษา</span></div>
+            <div class="annex-item"><strong>1.12 Classification of info</strong><span>แบ่งระดับความลับของข้อมูล (ลับ/ไม่ลับ)</span></div>
+            <div class="annex-item"><strong>1.13 Labelling of info</strong><span>ทำเครื่องหมายระบุระดับความลับบนเอกสาร/ไฟล์</span></div>
+            <div class="annex-item"><strong>1.14 Information transfer</strong><span>มาตรการรับส่งข้อมูลออกภายนอกอย่างปลอดภัย</span></div>
+            <div class="annex-item"><strong>1.15 Access control</strong><span>ควบคุมการเข้าถึงข้อมูลตามความจำเป็น (Need-to-know)</span></div>
+            <div class="annex-item"><strong>1.16 Identity management</strong><span>จัดการวงจรบัญชีผู้ใช้งานตั้งแต่เริ่มจนจบ</span></div>
+            <div class="annex-item"><strong>1.17 Authentication info</strong><span>จัดการรหัสผ่านหรือปัจจัยยืนยันตัวตนอย่างปลอดภัย</span></div>
+            <div class="annex-item"><strong>1.18 Access rights</strong><span>กำหนดและทบทวนสิทธิ์ใช้งานให้เป็นปัจจุบันเสมอ</span></div>
+            <div class="annex-item"><strong>1.19 Supplier relationships</strong><span>กำหนดข้อตกลงความปลอดภัยกับคู่ค้า/ซัพพลายเออร์</span></div>
+            <div class="annex-item"><strong>1.20 Supplier security</strong><span>ระบุมาตรการรักษาความปลอดภัยในสัญญาจ้าง</span></div>
+            <div class="annex-item"><strong>1.21 ICT supply chain</strong><span>ตรวจสอบความปลอดภัยของห่วงโซ่อุปทานไอที</span></div>
+            <div class="annex-item"><strong>1.22 Supplier monitoring</strong><span>ติดตามตรวจสอบการทำงานคู่ค้าให้เป็นไปตามสัญญา</span></div>
+            <div class="annex-item"><strong>1.23 Cloud services security</strong><span>ควบคุมการใช้งาน Cloud ให้ปลอดภัยตามนโยบาย</span></div>
+            <div class="annex-item"><strong>1.24 Incident management planning</strong><span>วางแผนเตรียมพร้อมรับมือเหตุละเมิดความปลอดภัย</span></div>
+            <div class="annex-item"><strong>1.25 Assessment of events</strong><span>ประเมินเหตุการณ์ผิดปกติว่าเป็นภัยคุกคามหรือไม่</span></div>
+            <div class="annex-item"><strong>1.26 Response to incidents</strong><span>ปฏิบัติตามแผนตอบโต้ทันทีเมื่อเกิดเหตุการณ์จริง</span></div>
+            <div class="annex-item"><strong>1.27 Learning from incidents</strong><span>ถอดบทเรียนหลังเกิดเหตุเพื่อปรับปรุงระบบป้องกัน</span></div>
+            <div class="annex-item"><strong>1.28 Collection of evidence</strong><span>เก็บหลักฐานดิจิทัลตามหลักนิติวิทยาศาสตร์</span></div>
+            <div class="annex-item"><strong>1.29 Continuity of info security</strong><span>รักษาความปลอดภัยข้อมูลให้ต่อเนื่องเมื่อเกิดเหตุวิกฤต</span></div>
+            <div class="annex-item"><strong>1.30 ICT readiness for BC</strong><span>ความพร้อมไอทีรองรับความต่อเนื่องทางธุรกิจ</span></div>
+            <div class="annex-item"><strong>1.31 Legal/reg requirements</strong><span>ตรวจสอบความสอดคล้องกับกฎหมายที่เกี่ยวข้อง</span></div>
+            <div class="annex-item"><strong>1.32 Intellectual property</strong><span>คุ้มครองลิขสิทธิ์ซอฟต์แวร์และทรัพย์สินทางปัญญา</span></div>
+            <div class="annex-item"><strong>1.33 Protection of records</strong><span>ป้องกันบันทึกสำคัญจากการถูกทำลายหรือแก้ไข</span></div>
+            <div class="annex-item"><strong>1.34 Privacy of PII</strong><span>คุ้มครองข้อมูลส่วนบุคคลตามมาตรฐานกฎหมาย</span></div>
+            <div class="annex-item"><strong>1.35 Independent review</strong><span>รับการตรวจประเมินความปลอดภัยโดยอิสระ</span></div>
+            <div class="annex-item"><strong>1.36 Compliance with policies</strong><span>กำกับให้ทุกคนปฏิบัติตามนโยบายสม่ำเสมอ</span></div>
+            <div class="annex-item"><strong>1.37 Documented op procedures</strong><span>ทำคู่มือปฏิบัติงานไอทีให้เป็นลายลักษณ์อักษร</span></div>
+        </div>
+
+        <h3 id="cat2">2. People Controls (8 รายการ)</h3>
+        <div class="annex-container">
+            <div class="annex-item"><strong>2.1 Screening</strong><span>ตรวจสอบประวัติก่อนอนุญาตให้เข้าถึงระบบสำคัญ</span></div>
+            <div class="annex-item"><strong>2.2 Terms/Conditions of employment</strong><span>ระบุหน้าที่ความปลอดภัยในสัญญาจ้างงาน</span></div>
+            <div class="annex-item"><strong>2.3 Info security awareness</strong><span>ฝึกอบรมและสร้างจิตสำนึกไซเบอร์ให้บุคลากร</span></div>
+            <div class="annex-item"><strong>2.4 Disciplinary process</strong><span>กระบวนการลงโทษเมื่อฝ่าฝืนนโยบายความปลอดภัย</span></div>
+            <div class="annex-item"><strong>2.5 Responsibilities after termination</strong><span>หน้าที่รักษาความลับยังคงอยู่แม้พ้นสภาพงาน</span></div>
+            <div class="annex-item"><strong>2.6 Confidentiality agreements</strong><span>เซ็นสัญญา NDA สำหรับผู้เกี่ยวข้องกับข้อมูลลับ</span></div>
+            <div class="annex-item"><strong>2.7 Remote working security</strong><span>มาตรการความปลอดภัยเมื่อต้องทำงานนอกคณะ</span></div>
+            <div class="annex-item"><strong>2.8 Info security event reporting</strong><span>กำหนดช่องทางแจ้งเหตุผิดปกติให้ชัดเจนและง่าย</span></div>
+        </div>
+
+        <h3 id="cat3">3. Physical Controls (14 รายการ)</h3>
+        <div class="annex-container">
+            <div class="annex-item"><strong>3.1 Physical security perimeters</strong><span>กำหนดขอบเขตพื้นที่หวงห้ามเพื่อป้องกันการบุกรุก</span></div>
+            <div class="annex-item"><strong>3.2 Physical entry controls</strong><span>ระบบควบคุมการเข้าออกอาคาร (เช่น คีย์การ์ด)</span></div>
+            <div class="annex-item"><strong>3.3 Securing offices/facilities</strong><span>ล็อกห้องเก็บเอกสารและอุปกรณ์สำคัญอย่างมิดชิด</span></div>
+            <div class="annex-item"><strong>3.4 Physical security monitoring</strong><span>เฝ้าระวังพื้นที่ผ่าน CCTV และพนักงานรักษาความปลอดภัย</span></div>
+            <div class="annex-item"><strong>3.5 Environmental threats</strong><span>ป้องกันไฟไหม้ น้ำท่วม และความร้อนห้อง Server</span></div>
+            <div class="annex-item"><strong>3.6 Working in secure areas</strong><span>ระเบียบการทำงานในพื้นที่ควบคุมความปลอดภัยสูง</span></div>
+            <div class="annex-item"><strong>3.7 Clear desk and clear screen</strong><span>นโยบายโต๊ะสะอาดและล็อกจอเมื่อไม่ได้อยู่ที่โต๊ะ</span></div>
+            <div class="annex-item"><strong>3.8 Equipment siting/protection</strong><span>วางอุปกรณ์ในจุดที่ปลอดภัยจากการกระแทกหรือขโมย</span></div>
+            <div class="annex-item"><strong>3.9 Storage media</strong><span>จัดการสื่อบันทึกข้อมูลและทำลายอย่างปลอดภัย</span></div>
+            <div class="annex-item"><strong>3.10 Supporting utilities</strong><span>ระบบไฟฟ้าสำรองและแอร์ต้องทำงานได้อย่างต่อเนื่อง</span></div>
+            <div class="annex-item"><strong>3.11 Cabling security</strong><span>ป้องกันสายส่งข้อมูลจากการถูกตัดหรือดักฟัง</span></div>
+            <div class="annex-item"><strong>3.12 Equipment maintenance</strong><span>บำรุงรักษาอุปกรณ์ตามรอบเพื่อความพร้อมใช้</span></div>
+            <div class="annex-item"><strong>3.13 Secure disposal of assets</strong><span>ล้างข้อมูลถาวรก่อนทิ้งอุปกรณ์ที่ไม่ได้ใช้งานแล้ว</span></div>
+            <div class="annex-item"><strong>3.14 Physical security monitoring</strong><span>เฝ้าระวังพื้นที่ผ่าน CCTV และพนักงานรักษาความปลอดภัย</span></div>
+        </div>
+
+        <h3 id="cat4">4. Technological Controls (34 รายการ)</h3>
+        <div class="annex-container">
+            <div class="annex-item"><strong>4.1 User endpoint devices</strong><span>ควบคุมความปลอดภัยคอมพิวเตอร์และมือถือผู้ใช้งาน</span></div>
+            <div class="annex-item"><strong>4.2 Privileged access rights</strong><span>จำกัดสิทธิ์ Admin ให้ใช้งานเฉพาะเท่าที่จำเป็น</span></div>
+            <div class="annex-item"><strong>4.3 Info access restriction</strong><span>บล็อกข้อมูลจากผู้ไม่มีส่วนเกี่ยวข้องตามหน้าที่</span></div>
+            <div class="annex-item"><strong>4.4 Access to source code</strong><span>จำกัดการเข้าถึงซอร์สโค้ดของแอปที่คณะพัฒนา</span></div>
+            <div class="annex-item"><strong>4.5 Secure authentication</strong><span>บังคับใช้การยืนยันตัวตนหลายชั้น (MFA)</span></div>
+            <div class="annex-item"><strong>4.6 Capacity management</strong><span>บริหารทรัพยากรระบบไม่ให้เต็มจนล่ม</span></div>
+            <div class="annex-item"><strong>4.7 Protection vs malware</strong><span>ติดตั้งและอัปเดตระบบป้องกันมัลแวร์สม่ำเสมอ</span></div>
+            <div class="annex-item"><strong>4.8 Vulnerability management</strong><span>สแกนหาช่องโหว่และรีบลง Patch อุดรอยรั่ว</span></div>
+            <div class="annex-item"><strong>4.9 Config. management</strong><span>ตั้งค่ามาตรฐานความปลอดภัยให้ทุกระบบ (Hardening)</span></div>
+            <div class="annex-item"><strong>4.10 Information deletion</strong><span>ลบข้อมูลที่หมดความจำเป็นแบบถาวรเพื่อลดความเสี่ยง</span></div>
+            <div class="annex-item"><strong>4.11 Data masking</strong><span>พรางข้อมูลอ่อนไหวเพื่อป้องกันการอ่านโดยไม่ได้รับสิทธิ์</span></div>
+            <div class="annex-item"><strong>4.12 Data leakage prevention</strong><span>ใช้ระบบ DLP ป้องกันข้อมูลรั่วไหลออกนอกคณะ</span></div>
+            <div class="annex-item"><strong>4.13 Info backup strategy</strong><span>นโยบายสำรองข้อมูลและทดสอบกู้คืนสม่ำเสมอ</span></div>
+            <div class="annex-item"><strong>4.14 Redundancy of ICT</strong><span>ทำระบบสำรองให้พร้อมทำงานทันทีเมื่อระบบหลักเสีย</span></div>
+            <div class="annex-item"><strong>4.15 Logging activities</strong><span>บันทึกประวัติการใช้งานระบบเพื่อตรวจสอบย้อนหลัง</span></div>
+            <div class="annex-item"><strong>4.16 Monitoring activities</strong><span>เฝ้าระวังพฤติกรรมผิดปกติในเครือข่ายแบบ Real-time</span></div>
+            <div class="annex-item"><strong>4.17 Clock synchronization</strong><span>ตั้งเวลาอุปกรณ์ทุกชิ้นให้ตรงกันเพื่อความถูกต้องของ Log</span></div>
+            <div class="annex-item"><strong>4.18 Use of privileged utility</strong><span>จำกัดการใช้โปรแกรมเครื่องมือที่มีอำนาจสูงแก้ไขระบบ</span></div>
+            <div class="annex-item"><strong>4.19 Installation on op systems</strong><span>ควบคุมการติดตั้งซอฟต์แวร์โดยผู้ใช้เพื่อกันมัลแวร์</span></div>
+            <div class="annex-item"><strong>4.20 Network security</strong><span>ใช้ Firewall และระบบป้องกันการบุกรุกเครือข่ายคณะ</span></div>
+            <div class="annex-item"><strong>4.21 Security of net services</strong><span>มาตรการความปลอดภัยของผู้ให้บริการอินเทอร์เน็ต</span></div>
+            <div class="annex-item"><strong>4.22 Segregation of networks</strong><span>แยกวงเครือข่ายเครื่องมือแพทย์ออกจาก Wi-Fi สาธารณะ</span></div>
+            <div class="annex-item"><strong>4.23 Web filtering</strong><span>บล็อกการเข้าถึงเว็บไซต์ที่เสี่ยงต่อการติดมัลแวร์</span></div>
+            <div class="annex-item"><strong>4.24 Use of cryptography</strong><span>เข้ารหัสลับข้อมูลเพื่อความปลอดภัยในทุกขั้นตอน</span></div>
+            <div class="annex-item"><strong>4.25 Secure dev life cycle</strong><span>คำนึงถึงความปลอดภัยในทุกระยะการพัฒนาซอฟต์แวร์</span></div>
+            <div class="annex-item"><strong>4.26 Application security req</strong><span>กำหนดเงื่อนไขความปลอดภัยก่อนการซื้อหรือพัฒนาแอป</span></div>
+            <div class="annex-item"><strong>4.27 Secure system architecture</strong><span>ออกแบบโครงสร้างไอทีให้ปลอดภัยตามมาตรฐาน</span></div>
+            <div class="annex-item"><strong>4.28 Secure coding practices</strong><span>เขียนโปรแกรมด้วยเทคนิคที่ลดช่องโหว่จากการโจมตี</span></div>
+            <div class="annex-item"><strong>4.29 Security testing in dev</strong><span>ทดสอบเจาะระบบ (Pentest) ก่อนเปิดใช้งานแอปจริง</span></div>
+            <div class="annex-item"><strong>4.30 Outsourced development</strong><span>คุมความปลอดภัยเมื่อจ้างภายนอกพัฒนาซอฟต์แวร์</span></div>
+            <div class="annex-item"><strong>4.31 Separation of environments</strong><span>แยกเครื่องทดสอบออกจากเครื่องใช้งานจริงเด็ดขาด</span></div>
+            <div class="annex-item"><strong>4.32 Change management</strong><span>ควบคุมการเปลี่ยนแปลงระบบไม่ให้เกิดผลกระทบผู้ใช้</span></div>
+            <div class="annex-item"><strong>4.33 Test information security</strong><span>ป้องกันไม่ให้ข้อมูลจริงหลุดไปอยู่ในระบบทดสอบ</span></div>
+            <div class="annex-item"><strong>4.34 Protection vs audit tests</strong><span>วางแผนเพื่อไม่ให้การตรวจ Audit กระทบงานปกติ</span></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Faculty of Veterinary Medicine Kasetsart University | Basic Cybersecurity Reference</p>
+    <p style="font-size: 0.9rem; opacity: 0.7;">Aligned with ISO/IEC 27001, NIST CSF 2.0, HICP, NIST SP 800-61, and Thai PDPA Standards</p>
+    <p style="font-size: 0.85rem; margin-top: 10px;">Presented by Nipon W., DVM © 2026</p>
+</footer>
+
+</body>
+</html>
